@@ -21,7 +21,7 @@ do
 #ls -l "$FNBEB";
   
 #ffmpeg -i "$FNBEB" -movflags +faststart -c copy "$FNBE" || return 1;
-  ffmpeg -i "$filename_before" -movflags +faststart -c copy "$filename" || return 1;
+  ffmpeg -i "$filename_before" -map_metadata 0 -movflags +faststart+use_metadata_tags -c copy "$filename" || return 1;
   
 #rm "$FNBEB";
   rm "$filename_before"
