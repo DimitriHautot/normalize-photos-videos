@@ -1,0 +1,42 @@
+# scripts-photos-videos
+
+Scripts bash de maintenance de médias (photos/vidéos). Langue du projet : français
+(commentaires, messages, noms de tests).
+
+## Scripts
+
+- `scripts/fix-dates-from-filename.sh <dossier>` : restaure, d'après le nom
+  (`AAAA-MM-JJ-HHhMMmSS[.mmm][-N].ext`), les dates EXIF (jpg/jpeg/heic) et QuickTime
+  (mov/mp4) absentes ou à 0. Récursif. Fuseau : `$TZ`, défaut `Europe/Brussels`.
+  Vidéos : `QuickTime:*Date` en UTC, `Keys:CreationDate` en heure locale + décalage.
+  exiftool laisse des copies `*_original`.
+- `scripts/m2v-to-mp4.sh [--h264|--h265] <dossier>` : remet les flux MPEG-2 bruts
+  (détectés par ffprobe, format `mpegvideo`, extensions m2v/mov/mpg/mpeg) dans un vrai
+  MP4, sans réencodage par défaut (`--h264` : libx264 ; `--h265` : libx265 étiqueté
+  `hvc1` pour QuickTime/iOS). Sources déplacées dans `_m2v-originaux/`. Idempotent.
+
+Dépendances : `exiftool`, `ffmpeg`, `ffprobe` (Homebrew). Les scripts ne sont pas
+exécutables : les lancer avec `bash`.
+
+## Tests
+
+```sh
+tests/run-all.sh                             # toutes les suites
+tests/test-m2v-to-mp4.sh [filtre]            # une suite, éventuellement filtrée par nom
+tests/test-fix-dates-from-filename.sh [filtre]
+```
+
+- Framework bash maison dans `tests/lib.sh` (bats n'est pas installé). Un test = une
+  fonction `test_*`, exécutée dans un sous-shell avec `set -e`, cwd = `$WORK`.
+- **Règle absolue : ne jamais travailler sur `tests/data/*`.** Chaque test a un dossier
+  neuf `target/tests/<suite>/<test>/` (ignoré par git) et y copie ses médias via
+  `copy_data`, `copy_m2v`, `copy_mp4`. Une empreinte shasum de `tests/data` est
+  vérifiée avant/après chaque suite.
+- Les tests ne génèrent aucun média : toutes les fixtures sont dans `tests/data`
+  (dont `flux-mpeg2-brut.m2v` et `video-dates-nulles.mp4`, générés une fois avec ffmpeg).
+  `img_9029.mov_original` est la référence iPhone de `2026-07-27-21h54m04.mov`.
+- Piège exiftool : `-AllDates="0000:00:00 00:00:00"` est ignoré silencieusement ; pour
+  simuler une date à 0, écrire la valeur brute (`-DateTimeOriginal#=...`, cf.
+  `zero_photo_dates`).
+- Piège bash : une ligne `cmd && fail ...` en fin de fonction de test la fait échouer
+  quand `cmd` échoue ; ajouter `true` après.
