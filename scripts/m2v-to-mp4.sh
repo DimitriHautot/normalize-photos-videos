@@ -20,19 +20,45 @@
 #
 # Ensuite : ./fix-dates-from-filename.sh <dossier>
 #
-# Usage : ./m2v-to-mp4.sh [--h264|--h265] <dossier>
+# Options -v / --verbose : affiche, pour chaque fichier converti, l'ancienne et la
+#                 nouvelle valeur (nom, conteneur, codec, taille).
+# Options -n / --dry-run : simulation, liste les conversions sans rien écrire.
+#
+# Usage : ./m2v-to-mp4.sh [--h264|--h265] [-v|--verbose] [-n|--dry-run] <dossier>
 
 set -uo pipefail
 shopt -s nullglob nocaseglob
 
-mode="copy"
-case "${1:-}" in
-  --h264) mode="h264"; shift ;;
-  --h265) mode="h265"; shift ;;
-esac
-dir="${1:?Usage: $0 [--h264|--h265] <dossier>}"
+usage() { echo "Usage: $0 [--h264|--h265] [-v|--verbose] [-n|--dry-run] <dossier>" >&2; exit 1; }
+
+mode="copy"; verbose=0; dry_run=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --h264) mode="h264"; shift ;;
+    --h265) mode="h265"; shift ;;
+    -v|--verbose) verbose=1; shift ;;
+    -n|--dry-run) dry_run=1; shift ;;
+    --) shift; break ;;
+    -*) echo "Option inconnue : $1" >&2; usage ;;
+    *) break ;;
+  esac
+done
+[[ $# -eq 1 && -n "$1" ]] || usage
+dir="$1"
 archive="$dir/_m2v-originaux"
 
+codec_of() {
+  ffprobe -v error -select_streams v:0 -show_entries stream=codec_name \
+          -of default=nw=1:nk=1 "$1" 2>/dev/null | head -n 1
+}
+size_of() { wc -c < "$1" | tr -d ' '; }
+
+# show_change <libellé> <ancienne valeur> <nouvelle valeur>
+show_change() { echo "    $1 : $2 → $3"; }
+
+[[ $dry_run -eq 0 ]] || echo "Simulation (--dry-run) : aucun fichier ne sera modifié"
+
+planned=$'\n'      # --dry-run : destinations déjà prévues, une par ligne
 converted=0; skipped=0; unreadable=0; failed=0
 
 for src in "$dir"/*.m2v "$dir"/*.mov "$dir"/*.mpg "$dir"/*.mpeg; do
@@ -49,7 +75,7 @@ for src in "$dir"/*.m2v "$dir"/*.mov "$dir"/*.mpg "$dir"/*.mpeg; do
 
   base="${src%.*}"
   dst="$base.mp4"
-  if [[ -e "$dst" ]]; then
+  if [[ -e "$dst" || "$planned" == *$'\n'"$dst"$'\n'* ]]; then
     echo "⚠ $dst existe déjà, $src ignoré (à vérifier à la main)"
     failed=$((failed + 1))
     continue
@@ -57,6 +83,28 @@ for src in "$dir"/*.m2v "$dir"/*.mov "$dir"/*.mpg "$dir"/*.mpeg; do
 
   tmp="$base.tmp-$$.mp4"
   echo "→ $src ($format)"
+  if [[ $verbose -eq 1 ]]; then
+    old_codec="$(codec_of "$src")"
+    old_size="$(size_of "$src")"
+  fi
+
+  if [[ $dry_run -eq 1 ]]; then
+    if [[ $verbose -eq 1 ]]; then
+      case "$mode" in
+        copy) new_codec="$old_codec" ;;
+        h264) new_codec="h264" ;;
+        h265) new_codec="hevc" ;;
+      esac
+      show_change "fichier" "${src##*/}" "${dst##*/}"
+      show_change "conteneur" "$format" "mp4"
+      show_change "codec" "$old_codec" "$new_codec"
+      show_change "taille" "$old_size octets" "(inconnue avant conversion)"
+    fi
+    planned+="$dst"$'\n'
+    converted=$((converted + 1))
+    continue
+  fi
+
   case "$mode" in
     copy) ffmpeg -nostdin -loglevel error -y -i "$src" -map 0:v -c:v copy -movflags +faststart "$tmp" ;;
     h264) ffmpeg -nostdin -loglevel error -y -i "$src" -map 0:v -c:v libx264 -crf 18 -preset slow \
@@ -72,6 +120,12 @@ for src in "$dir"/*.m2v "$dir"/*.mov "$dir"/*.mpg "$dir"/*.mpeg; do
     mkdir -p "$archive"
     mv -n "$src" "$archive/"
     converted=$((converted + 1))
+    if [[ $verbose -eq 1 ]]; then
+      show_change "fichier" "${src##*/}" "${dst##*/}"
+      show_change "conteneur" "$format" "mp4"
+      show_change "codec" "$old_codec" "$(codec_of "$dst")"
+      show_change "taille" "$old_size octets" "$(size_of "$dst") octets"
+    fi
   else
     echo "✗ échec : $src"
     rm -f "$tmp"
@@ -79,5 +133,7 @@ for src in "$dir"/*.m2v "$dir"/*.mov "$dir"/*.mpg "$dir"/*.mpeg; do
   fi
 done
 
-echo "Converties : $converted — ignorées : $skipped — illisibles : $unreadable — en erreur : $failed"
+label="Converties"
+[[ $dry_run -eq 0 ]] || label="À convertir"
+echo "$label : $converted — ignorées : $skipped — illisibles : $unreadable — en erreur : $failed"
 [[ $failed -eq 0 ]]

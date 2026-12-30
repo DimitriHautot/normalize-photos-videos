@@ -5,15 +5,20 @@ Scripts bash de maintenance de médias (photos/vidéos). Langue du projet : fran
 
 ## Scripts
 
-- `scripts/fix-dates-from-filename.sh <dossier>` : restaure, d'après le nom
+- `scripts/fix-dates-from-filename.sh [-v] [-n] <dossier>` : restaure, d'après le nom
   (`AAAA-MM-JJ-HHhMMmSS[.mmm][-N].ext`), les dates EXIF (jpg/jpeg/heic) et QuickTime
   (mov/mp4) absentes ou à 0. Récursif. Fuseau : `$TZ`, défaut `Europe/Brussels`.
   Vidéos : `QuickTime:*Date` en UTC, `Keys:CreationDate` en heure locale + décalage.
   exiftool laisse des copies `*_original`.
-- `scripts/m2v-to-mp4.sh [--h264|--h265] <dossier>` : remet les flux MPEG-2 bruts
+- `scripts/m2v-to-mp4.sh [--h264|--h265] [-v] [-n] <dossier>` : remet les flux MPEG-2 bruts
   (détectés par ffprobe, format `mpegvideo`, extensions m2v/mov/mpg/mpeg) dans un vrai
   MP4, sans réencodage par défaut (`--h264` : libx264 ; `--h265` : libx265 étiqueté
   `hvc1` pour QuickTime/iOS). Sources déplacées dans `_m2v-originaux/`. Idempotent.
+
+Options communes : `-v`/`--verbose` (ancienne → nouvelle valeur par fichier modifié) et
+`-n`/`--dry-run` (simulation, n'écrit rien) ; combinables, à placer avant `<dossier>`.
+Dans `fix-dates`, les fichiers `*.fmt` (affichage) doivent lister les mêmes tags que
+`*.write` (écriture).
 
 Dépendances : `exiftool`, `ffmpeg`, `ffprobe` (Homebrew). Les scripts ne sont pas
 exécutables : les lancer avec `bash`.

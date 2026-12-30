@@ -185,4 +185,71 @@ test_sans_argument() {
   assert_contains "$(cat err.txt)" "Usage"
 }
 
+# ---------- --verbose / --dry-run ----------
+
+test_verbose_photo_ancienne_et_nouvelle_valeur() {
+  copy_data photo-test-whatsapp.jpg 2019-07-14-15h32m08.123.jpg
+  copy_data photo-test-whatsapp.jpg 2019-07-14-15h32m09.jpg
+  copy_data photo-test-whatsapp.jpg 2000-01-01-00h00m00.jpg   # date valide
+  zero_photo_dates 2019-07-14-15h32m08.123.jpg
+  delete_photo_dates 2019-07-14-15h32m09.jpg
+  out="$(run --verbose "$WORK")"
+  assert_contains "$out" "→ $WORK/2019-07-14-15h32m08.123.jpg"
+  assert_contains "$out" "DateTimeOriginal : 0000:00:00 00:00:00 → 2019:07:14 15:32:08"
+  assert_contains "$out" "SubSecTimeOriginal : (absent) → 123"
+  assert_contains "$out" "DateTimeOriginal : (absent) → 2019:07:14 15:32:09"
+  assert_contains "$out" "OffsetTime : (absent) → +02:00"
+  [[ "$out" == *"→ $WORK/2000-01-01"* ]] && fail "fichier non modifié affiché"
+  # pas de millisecondes dans le nom : seul le premier fichier a des SubSec
+  assert_eq 1 "$(grep -c SubSecTimeOriginal <<<"$out")" "lignes SubSecTimeOriginal"
+  assert_photo_dates 2019-07-14-15h32m08.123.jpg "2019:07:14 15:32:08" "+02:00" 123
+}
+
+test_verbose_video_valeurs_affichees_egales_aux_valeurs_ecrites() {
+  copy_mp4 2019-07-14-15h32m08.mp4
+  out="$(run -v "$WORK")"
+  assert_contains "$out" "Keys:CreationDate : (absent) → 2019:07:14 15:32:08+02:00"
+  for t in Keys:CreationDate QuickTime:CreateDate QuickTime:ModifyDate TrackCreateDate \
+           TrackModifyDate MediaCreateDate MediaModifyDate; do
+    new="$(TZ=Europe/Brussels tag 2019-07-14-15h32m08.mp4 "$t" -api QuickTimeUTC)"
+    grep -qF "    $t : " <<<"$out" || fail "$t non affiché"
+    assert_eq "$new" "$(grep -F "    $t : " <<<"$out" | sed 's/.* → //')" "$t"
+  done
+  assert_video_dates 2019-07-14-15h32m08.mp4 "2019:07:14 15:32:08" "+02:00" "2019:07:14 13:32:08"
+}
+
+test_verbose_fichier_en_erreur_non_affiche() {
+  copy_data photo-test-whatsapp.jpg 2019-07-14-15h32m08.jpg
+  zero_photo_dates 2019-07-14-15h32m08.jpg
+  touch 2019-07-14-15h32m08.jpg_exiftool_tmp   # bloque l'écriture par exiftool
+  out="$(run -v "$WORK" 2>/dev/null)"
+  [[ "$out" == *"→ $WORK/"* ]] && fail "fichier en erreur affiché comme modifié"
+  assert_tag 2019-07-14-15h32m08.jpg DateTimeOriginal "0000:00:00 00:00:00"
+}
+
+test_dry_run_ne_modifie_rien() {
+  copy_data photo-test-whatsapp.jpg "a b/2019-07-14-15h32m08.jpg"
+  zero_photo_dates "a b/2019-07-14-15h32m08.jpg"
+  copy_mp4 2019-07-14-15h32m09.mp4
+  copy_data photo-test-whatsapp.jpg 2019-07-14-15h32m10.jpg
+  delete_photo_dates 2019-07-14-15h32m10.jpg    # tags absents, et non à 0
+  before="$(find . -type f -exec shasum {} + | sort)"
+  out="$(run --dry-run "$WORK")"
+  assert_contains "$out" "Simulation"
+  assert_contains "$out" "→ $WORK/a b/2019-07-14-15h32m08.jpg"
+  assert_contains "$out" "→ $WORK/2019-07-14-15h32m09.mp4"
+  assert_contains "$out" "→ $WORK/2019-07-14-15h32m10.jpg"
+  assert_contains "$out" "2 fichier(s) à modifier"
+  [[ "$out" == *"CreateDate"* ]] && fail "valeurs affichées sans --verbose"
+  out="$(run -n -v "$WORK")"
+  assert_contains "$out" "DateTimeOriginal : 0000:00:00 00:00:00 → 2019:07:14 15:32:08"
+  assert_contains "$out" "→ 2019:07:14 15:32:09+02:00"
+  assert_eq "$before" "$(find . -type f -exec shasum {} + | sort)" "contenu du dossier"
+}
+
+test_option_inconnue() {
+  run --nimporte "$WORK" 2>err.txt && fail "code de sortie 0 attendu non nul"
+  assert_contains "$(cat err.txt)" "Option inconnue : --nimporte"
+}
+
 run_suite fix-dates-from-filename "${1:-}"

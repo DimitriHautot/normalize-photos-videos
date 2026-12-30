@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AirWorkflowSchedules"><![CDATA[{}]]></component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4146de3e-807e-4e7f-85b1-971d37ea46de" name="Changes" comment="" />
+    <list default="true" id="4146de3e-807e-4e7f-85b1-971d37ea46de" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CLAUDE.md" beforeDir="false" afterPath="$PROJECT_DIR$/CLAUDE.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/fix-dates-from-filename.sh" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/fix-dates-from-filename.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/m2v-to-mp4.sh" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/m2v-to-mp4.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test-fix-dates-from-filename.sh" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test-fix-dates-from-filename.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test-m2v-to-mp4.sh" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test-m2v-to-mp4.sh" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -18,41 +26,41 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
     <option name="UPDATE_TYPE" value="REBASE" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "DimitriHautot"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;DimitriHautot&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/DimitriHautot/normalize-photos-videos.git",
-    "accountId": "bddc3287-51d1-4a25-97f7-4a74e6218c7b"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/DimitriHautot/normalize-photos-videos.git&quot;,
+    &quot;accountId&quot;: &quot;bddc3287-51d1-4a25-97f7-4a74e6218c7b&quot;
   }
-}]]></component>
+}</component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.4071101770018521" />
-      <entry key="MS500" value="3.392780241420823" />
-      <entry key="S2" value="4.508314846005394" />
-      <entry key="S5" value="4.794747650806818" />
-      <entry key="S10" value="4.895884585861545" />
-      <entry key="S30" value="4.964958198874957" />
-      <entry key="S60" value="4.982436653685664" />
-      <entry key="M2" value="4.991207687988309" />
-      <entry key="M5" value="4.996480518352421" />
-      <entry key="M10" value="4.998239832742219" />
-      <entry key="M15" value="4.998826460376618" />
-      <entry key="M30" value="4.999413182790437" />
-      <entry key="H1" value="4.999706579544731" />
-      <entry key="H2" value="4.999853286809617" />
-      <entry key="H4" value="4.999926642664105" />
-      <entry key="D1" value="4.999987773674474" />
-      <entry key="W1" value="4.999998253379548" />
+      <entry key="MS100" value="1.394220804571563" />
+      <entry key="MS500" value="4.008607026452558" />
+      <entry key="S2" value="6.008507576227963" />
+      <entry key="S5" value="6.578230960586242" />
+      <entry key="S10" value="6.78465919113045" />
+      <entry key="S30" value="6.9272449236827764" />
+      <entry key="S60" value="6.977795418026605" />
+      <entry key="M2" value="7.249305428136844" />
+      <entry key="M5" value="8.542835891348766" />
+      <entry key="M10" value="9.780363202392053" />
+      <entry key="M15" value="10.38162431592325" />
+      <entry key="M30" value="11.112212034541349" />
+      <entry key="H1" value="11.534493154215953" />
+      <entry key="H2" value="11.761576549495585" />
+      <entry key="H4" value="11.879335975104555" />
+      <entry key="D1" value="11.979684598233028" />
+      <entry key="W1" value="11.997092746035849" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -74,71 +82,74 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.3544307872122785" />
-      <entry key="MS500" value="3.352623727747022" />
-      <entry key="S2" value="4.493290490891936" />
-      <entry key="S5" value="4.788203695083933" />
-      <entry key="S10" value="4.892517371749397" />
-      <entry key="S30" value="4.963814024509308" />
-      <entry key="S60" value="4.981861806599064" />
-      <entry key="M2" value="4.99091957153566" />
-      <entry key="M5" value="4.996365105096322" />
-      <entry key="M10" value="4.998182098303543" />
-      <entry key="M15" value="4.998787964568361" />
-      <entry key="M30" value="4.999393931794491" />
-      <entry key="H1" value="4.999696953273694" />
-      <entry key="H2" value="4.999848473480819" />
-      <entry key="H4" value="4.999924235951385" />
-      <entry key="D1" value="4.999987372548975" />
-      <entry key="W1" value="4.999998196075741" />
+      <entry key="MS100" value="1.3688456442064327" />
+      <entry key="MS500" value="3.881824391387133" />
+      <entry key="S2" value="5.9308698202928145" />
+      <entry key="S5" value="6.540944761002618" />
+      <entry key="S10" value="6.764840006413223" />
+      <entry key="S30" value="6.920363119401238" />
+      <entry key="S60" value="6.974317530509844" />
+      <entry key="M2" value="7.247542959145432" />
+      <entry key="M5" value="8.542099129583729" />
+      <entry key="M10" value="9.77998020844226" />
+      <entry key="M15" value="10.381364285102357" />
+      <entry key="M30" value="11.112079170166018" />
+      <entry key="H1" value="11.534425900017704" />
+      <entry key="H2" value="11.761542701538858" />
+      <entry key="H4" value="11.879318993880664" />
+      <entry key="D1" value="11.979681759900437" />
+      <entry key="W1" value="11.997092340358334" />
     </decayedShown>
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 8,
-  "fromUser": false
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3Mvpy5wJ5FesSSti9FsOHEUDWLL" />
   <component name="ProjectLevelVcsManager">
     <OptionsSetting value="false" id="Update" />
+  </component>
+  <component name="ProjectViewFrontendState">
+    <option name="autoscrollFromSource" value="true" />
   </component>
   <component name="ProjectViewState">
     <option name="autoscrollFromSource" value="true" />
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHELLCHECK.PATH": "/Users/dimitri/Library/Application Support/JetBrains/IntelliJIdea2026.2/plugins/Shell Script/shellcheck",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/dimitri/perso/scripts-photos-videos",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "application.passwordSafe"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHELLCHECK.PATH&quot;: &quot;/Users/dimitri/Library/Application Support/JetBrains/IntelliJIdea2026.2/plugins/Shell Script/shellcheck&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/dimitri/perso/scripts-photos-videos&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;application.passwordSafe&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/tests/data" />
       <recent name="$PROJECT_DIR$/crap" />
     </key>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-2df11533d9fe-intellij.indexing.shared.core-IU-262.11879.100" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.11879.100" />
+        <option value="bundled-jdk-30f59d01ecdd-c43a25bc677f-intellij.indexing.shared.core-IU-263.9005.84" />
       </set>
     </attachedChunks>
   </component>

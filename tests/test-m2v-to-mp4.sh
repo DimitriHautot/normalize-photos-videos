@@ -120,4 +120,41 @@ test_sans_argument() {
   assert_contains "$(cat err.txt)" "Usage"
 }
 
+test_verbose_ancienne_et_nouvelle_valeur() {
+  copy_m2v clip.m2v
+  size="$(stat -f %z clip.m2v)"
+  out="$(run --verbose --h264 "$WORK")"
+  assert_converted "$WORK/clip.m2v" "$WORK/clip.mp4" h264
+  assert_contains "$out" "fichier : clip.m2v → clip.mp4"
+  assert_contains "$out" "conteneur : mpegvideo → mp4"
+  assert_contains "$out" "codec : mpeg2video → h264"
+  assert_contains "$out" "taille : $size octets → $(stat -f %z clip.mp4) octets"
+}
+
+test_dry_run_ne_modifie_rien() {
+  copy_m2v clip.m2v
+  out="$(run --dry-run "$WORK")"
+  assert_contains "$out" "→ $WORK/clip.m2v"
+  assert_contains "$out" "À convertir : 1 — ignorées : 0 — illisibles : 0 — en erreur : 0"
+  [[ "$out" == *"codec :"* ]] && fail "valeurs affichées sans --verbose"
+  out="$(run --h265 -n -v "$WORK")"
+  assert_contains "$out" "fichier : clip.m2v → clip.mp4"
+  assert_contains "$out" "codec : mpeg2video → hevc"
+  assert_eq "clip.m2v" "$(ls)" "contenu du dossier"
+  assert_same_content "$DATA_DIR/flux-mpeg2-brut.m2v" clip.m2v
+}
+
+test_dry_run_signale_les_memes_conflits() {
+  copy_m2v clip.m2v; copy_m2v clip.mpg   # même destination clip.mp4
+  sim="$(run -n "$WORK")" && fail "simulation : code de sortie 0 attendu non nul"
+  assert_contains "$sim" "À convertir : 1 — ignorées : 0 — illisibles : 0 — en erreur : 1"
+  out="$(run "$WORK")" && fail "code de sortie 0 attendu non nul"
+  assert_contains "$out" "Converties : 1 — ignorées : 0 — illisibles : 0 — en erreur : 1"
+}
+
+test_option_inconnue() {
+  run --nimporte "$WORK" 2>err.txt && fail "code de sortie 0 attendu non nul"
+  assert_contains "$(cat err.txt)" "Option inconnue : --nimporte"
+}
+
 run_suite m2v-to-mp4 "${1:-}"
