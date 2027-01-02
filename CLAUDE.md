@@ -14,6 +14,13 @@ Scripts bash de maintenance de médias (photos/vidéos). Langue du projet : fran
   (détectés par ffprobe, format `mpegvideo`, extensions m2v/mov/mpg/mpeg) dans un vrai
   MP4, sans réencodage par défaut (`--h264` : libx264 ; `--h265` : libx265 étiqueté
   `hvc1` pour QuickTime/iOS). Sources déplacées dans `_m2v-originaux/`. Idempotent.
+- `scripts/rename-from-metadata.sh [-v] [-n] <dossier>` : l'inverse de `fix-dates` ; renomme
+  jpg/jpeg/heic/mov/mp4 au même format d'après `DateTimeOriginal` (photos) ou
+  `Keys:CreationDate`, sinon `QuickTime:CreateDate` (UTC → `$TZ`) (vidéos). Récursif,
+  idempotent, n'écrase rien (suffixe `-N`), ignore les fichiers sans date.
+  Les XMP (`X.mov.xmp`, `X.xmp`) suivent leur fichier. Live Photos : photo et vidéo prennent
+  le nom de la vidéo ; paire = même `ContentIdentifier`, sinon (absent, fréquent après export)
+  même nom de base et dates à 5 s près.
 
 Options communes : `-v`/`--verbose` (ancienne → nouvelle valeur par fichier modifié) et
 `-n`/`--dry-run` (simulation, n'écrit rien) ; combinables, à placer avant `<dossier>`.
@@ -29,6 +36,7 @@ exécutables : les lancer avec `bash`.
 tests/run-all.sh                             # toutes les suites
 tests/test-m2v-to-mp4.sh [filtre]            # une suite, éventuellement filtrée par nom
 tests/test-fix-dates-from-filename.sh [filtre]
+tests/test-rename-from-metadata.sh [filtre]
 ```
 
 - Framework bash maison dans `tests/lib.sh` (bats n'est pas installé). Un test = une
